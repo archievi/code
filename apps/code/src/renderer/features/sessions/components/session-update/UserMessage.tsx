@@ -1,5 +1,6 @@
 import { Tooltip } from "@components/ui/Tooltip";
 import { MarkdownRenderer } from "@features/editor/components/MarkdownRenderer";
+import { InboxReportCard } from "@features/inbox/components/InboxReportCard";
 import {
   CaretDown,
   CaretUp,
@@ -28,6 +29,9 @@ interface UserMessageProps {
   content: string;
   timestamp?: number;
   sourceUrl?: string;
+  /** Inbox report this message's task is associated with — rendered as an
+   * expandable card under the message (first user message only). */
+  signalReportId?: string;
   attachments?: UserMessageAttachment[];
   animate?: boolean;
 }
@@ -52,6 +56,7 @@ export const UserMessage = memo(function UserMessage({
   content,
   timestamp,
   sourceUrl,
+  signalReportId,
   attachments = [],
   animate = true,
 }: UserMessageProps) {
@@ -160,6 +165,7 @@ export const UserMessage = memo(function UserMessage({
             <span>View Slack thread</span>
           </a>
         )}
+        {signalReportId && <InboxReportCard reportId={signalReportId} />}
         <Box className="absolute top-1 right-1 flex select-none items-center gap-1.5 rounded-md bg-gray-2 py-0.5 pr-1 pl-2 opacity-0 shadow-sm transition-opacity group-hover/msg:opacity-100">
           {timestamp != null && (
             <span aria-hidden className="text-[11px] text-gray-10">
